@@ -2,6 +2,8 @@ After OJS has deposited an issue with the PKP PLN staging server, several proces
 
 # Compressed archive size and checksum verification
 
+Tested against size and SHA-1 checksum value declared in deposit metadata.
+
 # Virus checking
 
 Results of virus check are written to a temporary file so they can be included in the bag-info.txt file of the Bag created in the next step, in the 'Virus-Check' tag.
