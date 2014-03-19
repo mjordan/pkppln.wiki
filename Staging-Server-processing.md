@@ -9,3 +9,7 @@ Journal UUID-journal title.zip
 # Virus checking
 
 # Bagging the content and results of the virus check
+
+# Staging of the content to be harvested by LOCKSS
+
+# SWORD deposit against LOCKSS-O-Matic to initiate harvest
