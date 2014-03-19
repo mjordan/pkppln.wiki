@@ -84,4 +84,18 @@ Response: HTTP/1.0 200 OK
 ```
 curl -v -H "Content-Type: application/xml" -X PUT --data-binary @atom_modify.xml http://localhost:9999/api/sword/2.0/cont-iri/a120bcd6-3204-4c65-b454-6effd76a2bed/1225c695-cfb8-4ebb-aaaa-80da344efa6a/edit
 ```
+
+Atom document used to update the metadata:
+
+```xml
+<entry xmlns="http://www.w3.org/2005/Atom"
+        xmlns:dcterms="http://purl.org/dc/terms/"
+        xmlns:lom="http://lockssomatic.info/SWORD2">
+    <email>journal_manager@example.com</email>
+    <title>Journal of Foo Studies</title>
+    <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
+    <updated>2013-12-02T15:25:46Z</updated>
+    <lom:content size="102400" checksumType="sha1" checksumValue="d47a9b642562547754086de2dab26c6e">http://jfs.example.org/download/file1.zip</lom:content>
+</entry>
+```
 Response: HTTP/1.0 200 OK
