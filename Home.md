@@ -61,3 +61,27 @@ Response: HTTP/1.0 200 OK
     <link rel="http://purl.org/net/sword/terms/statement" type="application/atom+xml;type=feed" href="http://localhost:9999/api/sword/2.0/cont-iri/a120bcd6-3204-4c65-b454-6effd76a2bed/1225c695-cfb8-4ebb-aaaa-80da344efa6a/state" />
 </entry>
 ```
+## Retrieve SWORD Statement
+
+```
+curl -v http://localhost:9999/api/sword/2.0/cont-iri/a120bcd6-3204-4c65-b454-6effd76a2bed/1225c695-cfb8-4ebb-aaaa-80da344efa6a/state
+```
+Response: HTTP/1.0 200 OK
+```xml
+<atom:feed xmlns:sword="http://purl.org/net/sword/terms/"
+           xmlns:atom="http://www.w3.org/2005/Atom"
+           xmlns:lom="http://lockssomatic.info/SWORD2">
+    <atom:category scheme="http://purl.org/net/sword/terms/state" term="agreement" label="State">The PKP LOCKSS network agrees internally on content checksums</atom:category>
+    <atom:entry>
+        <atom:category scheme="http://purl.org/net/sword/terms/" term="http://purl.org/net/sword/terms/originalDeposit" label="Orignal Deposit"/>
+        <atom:content type="application/zip" src="http://jfs.example.org/download/file1.zip"/>
+    </atom:entry>
+</atom:feed>
+```
+
+## Modify metadata
+
+```
+curl -v -H "Content-Type: application/xml" -X PUT --data-binary @atom_modify.xml http://localhost:9999/api/sword/2.0/cont-iri/a120bcd6-3204-4c65-b454-6effd76a2bed/1225c695-cfb8-4ebb-aaaa-80da344efa6a/edit
+```
+Response: HTTP/1.0 200 OK
