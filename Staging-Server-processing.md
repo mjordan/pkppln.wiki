@@ -12,6 +12,10 @@ If viruses are found, a file named 'virus_report.txt' is created that lists the 
 
 The version of ClamAV that is used is added to the 'Virus-Checked-By' tag.
 
+# OJS export XML tests
+
+Not XML validation, just check to confirm that XML meets minimum requirements.
+
 # Bagging the content and results of the virus check
 
 Name of serialized Bag will be in pattern ```Journal UUID-journal title.zip```
