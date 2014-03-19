@@ -2,7 +2,7 @@
 
 ![PKP PLN Overview](https://dl.dropboxusercontent.com/u/1015702/linked_to/PKPPLNOverview.png)
 
-# SWORD API
+# OJS-staging server SWORD API implementation
 
 As illustrated above, an OJS journal uses a special plugin to create SWORD Deposits on issue publication against a SWORD server on the PKP PLN staging server. The staging server applies several processes to the journal issue, such as checking its files for viruses, before issuing a SWORD Deposit for the issue against LOCKSS-O-Matic's SWORD server. LOCKSS-O-Matic then instructs the LOCKSS boxes in the PLN to harvest the issue content from the Staging Server.
 
