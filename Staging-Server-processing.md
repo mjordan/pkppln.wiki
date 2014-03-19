@@ -2,13 +2,13 @@ After OJS has deposited an issue with the PKP PLN staging server, several proces
 
 # Compressed archive size and checksum verification
 
-# Compressed archive file renaming
-
-Journal UUID-journal title.zip
-
 # Virus checking
 
 # Bagging the content and results of the virus check
+
+# Serialized Bag file renaming
+
+Journal UUID-journal title.zip
 
 # Staging of the content to be harvested by LOCKSS
 
