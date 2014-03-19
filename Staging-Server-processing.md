@@ -4,7 +4,13 @@ After OJS has deposited an issue with the PKP PLN staging server, several proces
 
 # Virus checking
 
-Results of virus check are written to a simple PREMIS XML file that is stored in the Bag.
+Results of virus check are written to a temporary file so they can be included in the bag-info.txt file of the Bag created in the next step, in the 'Virus-Check' tag.
+
+If no viruses are found, the result is: ```No viruses found.```
+
+If viruses are found, a file named 'virus_report.txt' is created that lists the files and the virus name and the tag value```Viruses found; see virus_report.txt.``` is used.
+
+The version of ClamAV that is used is added to the 'Virus-Checked-By' tag.
 
 # Bagging the content and results of the virus check
 
