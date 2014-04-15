@@ -24,13 +24,23 @@ Retrieves deposits with a state of 'virusChecked' and validates the OJS export X
 
 ## Re-Bagging the content and results of the virus check
 
-Retrieves deposits with a state of 'contentVerified' and creates a new Bag from the unzipped payload files and virus check log and sets status to 'reserialized'.
+Retrieves deposits with a state of 'contentVerified', creates a new Bag from the unzipped payload files and virus check log, and sets status to 'reserialized'.
 
 As part of the process of creating a new Bag, adds the following tags to bag-info.txt: Bagging-Date, External-Description [value of the journal title and issue number], External-Identifier [value of the deposit URL], PKP-PLN-Journal-UUID, PKP-PLN-Deposit-UUID. The serialized (zipped) Bag is given a filename using the pattern journaluuid.issueuuid.zip.
 
 ## Staging of the content to be harvested by LOCKSS
 
+Retrieves deposits with a state of 'reserialized', copies the Bag created in the previous microservice to the a location accessible to the PKP Private LOCKSS Network, and sets status to 'staged'.
+
 ## Initiating the SWORD deposit against LOCKSS-O-Matic
+
+Retrieves deposits with a state of 'staged' and issues a SWORD deposit against LOCKSS-O-Matic so it can initiate harvesting of the content into the PKP Private LOCKSS Network. Sets ths status to 'depositedToPln'.
+
+# Querying the PLN to determine replication
+
+The processes described above are scheduled so that a deposit created by an OJS instance should have its status set to 'depositedToPln' within a day. One final periodic job runs to determine when the PLN has replicated the content across all of its nodes and they have reached 'agreement' (which in LOCKSS means that all copies of the content are completely identical).
+
+This job is a request for the SWORD Statement for the content deposited into LOCKSS-O-Matic. When the SWORD Statement indicates that all of the nodes in the network are in agreement, the original copy of the content on the staging server is deleted.
 
 # Implementation of the microservices
 
