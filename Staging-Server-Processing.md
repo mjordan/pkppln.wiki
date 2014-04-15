@@ -18,7 +18,7 @@ Retrieves deposits with a state of "payloadVerified" and unzips the payload file
 
 Retrieves deposits with a state of "unserialized" and checks all files in the payload for viruses. The results of the check are written to a log file (one line per checked file) named "virus_report.txt". The version of ClamAV that is used is added to the file as well. If successful, updates the deposit"s state to "virusChecked".
 
-## OJS content microservice
+## OJS content validation microservice
 
 Retrieves deposits with a state of "virusChecked" and validates the OJS export XML using xmllint. If successful, updates the deposit"s state to "contentVerified".
 
