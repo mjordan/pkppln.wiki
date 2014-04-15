@@ -16,23 +16,17 @@ Retrieves deposits with a state of 'payloadVerified' and unzips the payload file
 
 ## Checking all files for viruses
 
-Retrieves deposits with a state of 'unserialized' and checks all files
-
-Results of virus check are written to a temporary file so they can be included in the bag-info.txt file of the Bag created in the next step, in the 'Virus-Check' tag.
-
-If no viruses are found, the result is: ```No viruses found.```
-
-If viruses are found, a file named 'virus_report.txt' is created that lists the files and the virus name and the tag value```Viruses found; see virus_report.txt.``` is used.
-
-The version of ClamAV that is used is added to the 'Virus-Checked-By' tag.
+Retrieves deposits with a state of 'unserialized' and checks all files in the payload for viruses. The results of the check are written to a log file (one line per checked file) named 'virus_report.txt'. The version of ClamAV that is used is added to the file as well. If successful, updates the deposit's state to 'virusChecked'.
 
 ## Verifying the validity of OJS export
 
-Validates the XML in the export.
+Retrieves deposits with a state of 'virusChecked' and validates the OJS export XML using xmllint. If successful, updates the deposit's state to 'contentVerified'.
 
 ## Re-Bagging the content and results of the virus check
 
-Name of serialized Bag will be in pattern ```Journal UUID-journal title.zip```
+Retrieves deposits with a state of 'contentVerified' and creates a new Bag from the unzipped payload files and virus check log and sets status to 'reserialized'.
+
+As part of the process of creating a new Bag, adds the following tags to bag-info.txt: Bagging-Date, External-Description [value of the journal title and issue number], External-Identifier [value of the deposit URL], PKP-PLN-Journal-UUID, PKP-PLN-Deposit-UUID. The serialized (zipped) Bag is given a filename using the pattern journaluuid.issueuuid.zip.
 
 ## Staging of the content to be harvested by LOCKSS
 
