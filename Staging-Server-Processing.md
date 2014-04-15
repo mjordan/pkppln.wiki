@@ -33,7 +33,7 @@ Bagging-Date
 External-Description [value of the journal title and issue number]
 External-Identifier [value of the deposit URL]
 PKP-PLN-Journal-UUID
-PKP-PLN-Deposit-UUID.
+PKP-PLN-Deposit-UUID
 ```
 
 The serialized (zipped) Bag is given a filename using the pattern journaluuid.issueuuid.zip.
