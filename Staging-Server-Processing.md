@@ -40,7 +40,7 @@ The serialized (zipped) Bag is given a filename using the pattern journaluuid.is
 
 ## Content staging microservice
 
-Retrieves deposits with a state of "reserialized", copies the Bag created in the previous microservice to the a location accessible to the PKP Private LOCKSS Network, and sets status to "staged".
+Retrieves deposits with a state of "reserialized", copies the Bag created in the previous microservice to a location accessible to the PKP Private LOCKSS Network, and sets status to "staged".
 
 ## LOCKSS-O-Matic deposit microservice
 
