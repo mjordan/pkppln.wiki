@@ -2,27 +2,27 @@
 
 OJS journals participating in the PKP PLN register new content (typically on the publication of a new issue) by initiating a [SWORD](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html) deposit request against the PLN"s staging server. After the new content is registered with the staging server, several processes are applied to the content to prepare it for preservation in the LOCKSS network. Each set of related processes is carried out by a microservice, in the form of a Python script, as follows.
 
-## Harvesting
+## Harvesting microservice
 
 Retrieves deposits with a state of "depositedByJournal" and downloads the payload file (which is a zipped [Bag](http://en.wikipedia.org/wiki/BagIt}). If successful, updates the deposit"s state to "harvested".
 
-## Verify payload
+## Verify payload microservice
 
 Retrieves deposits with a state of "harvested" and verifies that the size and SHA-1 checksum value declared in the SWORD deposit match those of the downloaded file. If successful, updates the deposit"s state to "payloadVerified".
 
-## Unzipping the deposit payload file
+## Unserialize microservice
 
 Retrieves deposits with a state of "payloadVerified" and unzips the payload file. If successful, updates the deposit"s state to "unserialized".
 
-## Checking all files for viruses
+## Virus check microservice
 
 Retrieves deposits with a state of "unserialized" and checks all files in the payload for viruses. The results of the check are written to a log file (one line per checked file) named "virus_report.txt". The version of ClamAV that is used is added to the file as well. If successful, updates the deposit"s state to "virusChecked".
 
-## Verifying the validity of OJS export
+## OJS content microservice
 
 Retrieves deposits with a state of "virusChecked" and validates the OJS export XML using xmllint. If successful, updates the deposit"s state to "contentVerified".
 
-## Re-Bagging the content and results of the virus check
+## Re-Bagging microservice
 
 Retrieves deposits with a state of "contentVerified", creates a new Bag from the unzipped payload files and virus check log, and sets status to "reserialized".
 
@@ -38,11 +38,11 @@ PKP-PLN-Deposit-UUID
 
 The serialized (zipped) Bag is given a filename using the pattern journaluuid.issueuuid.zip.
 
-## Staging of the content to be harvested by LOCKSS
+## Content staging microservice
 
 Retrieves deposits with a state of "reserialized", copies the Bag created in the previous microservice to the a location accessible to the PKP Private LOCKSS Network, and sets status to "staged".
 
-## Initiating the SWORD deposit against LOCKSS-O-Matic
+## LOCKSS-O-Matic deposit microservice
 
 Retrieves deposits with a state of "staged" and issues a SWORD deposit against LOCKSS-O-Matic so it can initiate harvesting of the content into the PKP Private LOCKSS Network. Sets ths status to "depositedToPln".
 
