@@ -1,4 +1,4 @@
-Starting with version 2.4.5 (scheduled for release in July 2014), [Open Journal Systems](http://pkp.sfu.ca/ojs/) will enable the automated preservation of journal content in the PKP Private LOCKSS Network (PLN).
+Starting with version 2.4.5, scheduled for release in July 2014, [Open Journal Systems](http://pkp.sfu.ca/ojs/) (OJS) will enable the automated preservation of journal content in the PKP Private LOCKSS Network (PLN).
 
 As illustrated in the [overview of the PKP PLN](https://github.com/mjordan/pkppln/wiki), OJS creates SWORD Deposits on issue publication against a SWORD server on the PKP PLN staging server. The staging server applies several processes to the journal issue, such as checking its files for viruses, before issuing a SWORD Deposit for the issue against LOCKSS-O-Matic's SWORD server. LOCKSS-O-Matic then instructs the LOCKSS boxes in the PLN to harvest the issue content from the Staging Server.
 
