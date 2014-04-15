@@ -8,7 +8,7 @@ Retrieves deposits with a state of "depositedByJournal" and downloads the payloa
 
 ## Verify payload microservice
 
-Retrieves deposits with a state of "harvested" and verifies that the size and SHA-1 checksum value declared in the SWORD deposit match those of the downloaded file. If successful, updates the deposit"s state to "payloadVerified".
+Retrieves deposits with a state of "harvested" and verifies that the size and SHA-1 checksum value declared in the SWORD deposit match those of the downloaded file. If successful, updates the deposit's state to "payloadVerified".
 
 ## Unserialize microservice
 
@@ -44,7 +44,7 @@ Retrieves deposits with a state of "reserialized", copies the Bag created in the
 
 ## LOCKSS-O-Matic deposit microservice
 
-Retrieves deposits with a state of "staged" and issues a SWORD deposit against LOCKSS-O-Matic so it can initiate harvesting of the content into the PKP Private LOCKSS Network. Sets ths status to "depositedToPln".
+Retrieves deposits with a state of "staged" and issues a SWORD deposit against LOCKSS-O-Matic so it can initiate harvesting of the content into the PKP Private LOCKSS Network. Sets the status to "depositedToPln".
 
 # Querying the PLN to determine replication
 
@@ -54,6 +54,6 @@ This job is a request for the SWORD Statement for the content deposited into LOC
 
 # Implementation of the microservices
 
-Controller runs on a cron job, specifying which microservice to invoke. Each microservice is configured to use as its input the output of the previous task. Each micrservice will only run if the previous microservice reports that it has finished and that it produced no errors.
+Controller runs on a cron job, specifying which microservice to invoke. Each microservice is configured to use as its input the output of the previous task. Each microservice will only run if the previous microservice reports that it has finished and that it produced no errors.
 
 Results of the microservice, and any errors that occurred, are logged in a database. If the database fails to update, the database error is logged to a file and emailed to SFU Library staff.
