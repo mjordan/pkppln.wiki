@@ -1,10 +1,17 @@
-After OJS has deposited an issue with the PKP PLN staging server, several processes are applied to the issue to prepare it for preservation in the LOCKSS network.
+# Overview
 
-# Compressed archive size and checksum verification
+OJS instances participating in the PKP PLN register new content (typically on the publication of a new issue) by initiating a SWORD deposit request against the PLN's staging server. After this happens, several processes are applied to the content to prepare it for preservation in the LOCKSS network. Each set of related processes is carried out by a microservice (in the form of a Python script) as follows.
+
+## Harvesting
 
 Tested against size and SHA-1 checksum value declared in deposit metadata.
 
-# Virus checking
+## Unzipping the deposit payload file
+
+
+
+
+## Checking all files for viruses
 
 Results of virus check are written to a temporary file so they can be included in the bag-info.txt file of the Bag created in the next step, in the 'Virus-Check' tag.
 
@@ -14,14 +21,20 @@ If viruses are found, a file named 'virus_report.txt' is created that lists the 
 
 The version of ClamAV that is used is added to the 'Virus-Checked-By' tag.
 
-# OJS export XML tests
+## Verifying the validity of OJS export
 
-Not XML validation, just check to confirm that XML meets minimum requirements.
+Validates the XML in the export.
 
-# Bagging the content and results of the virus check
+## Re-Bagging the content and results of the virus check
 
 Name of serialized Bag will be in pattern ```Journal UUID-journal title.zip```
 
-# Staging of the content to be harvested by LOCKSS
+## Staging of the content to be harvested by LOCKSS
 
-# SWORD deposit against LOCKSS-O-Matic to initiate harvest
+## Initiating the SWORD deposit against LOCKSS-O-Matic
+
+# Implementation of the microservices
+
+Controller runs on a cron job, specifying which microservice to invoke. Each microservice is configured to use as its input the output of the previous task. Each micrservice will only run if the previous microservice reports that it has finished and that it produced no errors.
+
+Results of the microservice, and any errors that occurred, are logged in a database. If the database fails to update, the database error is logged to a file and emailed to SFU Library staff.
