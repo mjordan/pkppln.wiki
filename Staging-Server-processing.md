@@ -1,6 +1,6 @@
 # Overview
 
-OJS instances participating in the PKP PLN register new content (typically on the publication of a new issue) by initiating a SWORD deposit request against the PLN"s staging server. After the new content is registered with the staging server, several processes are applied to the content to prepare it for preservation in the LOCKSS network. Each set of related processes is carried out by a microservice (in the form of a Python script) as follows.
+OJS journals participating in the PKP PLN register new content (typically on the publication of a new issue) by initiating a SWORD deposit request against the PLN"s staging server. After the new content is registered with the staging server, several processes are applied to the content to prepare it for preservation in the LOCKSS network. Each set of related processes is carried out by a microservice (in the form of a Python script) as follows.
 
 ## Harvesting
 
