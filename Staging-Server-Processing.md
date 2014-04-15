@@ -26,7 +26,17 @@ Retrieves deposits with a state of "virusChecked" and validates the OJS export X
 
 Retrieves deposits with a state of "contentVerified", creates a new Bag from the unzipped payload files and virus check log, and sets status to "reserialized".
 
-As part of the process of creating a new Bag, adds the following tags to bag-info.txt: Bagging-Date, External-Description [value of the journal title and issue number], External-Identifier [value of the deposit URL], PKP-PLN-Journal-UUID, PKP-PLN-Deposit-UUID. The serialized (zipped) Bag is given a filename using the pattern journaluuid.issueuuid.zip.
+As part of the process of creating a new Bag, adds the following tags to bag-info.txt:
+
+```
+Bagging-Date
+External-Description [value of the journal title and issue number]
+External-Identifier [value of the deposit URL]
+PKP-PLN-Journal-UUID
+PKP-PLN-Deposit-UUID.
+```
+
+The serialized (zipped) Bag is given a filename using the pattern journaluuid.issueuuid.zip.
 
 ## Staging of the content to be harvested by LOCKSS
 
