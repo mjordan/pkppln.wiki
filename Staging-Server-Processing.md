@@ -12,7 +12,7 @@ Retrieves deposits with a state of "harvested" and verifies that the size and SH
 
 ## Unserialize microservice
 
-Retrieves deposits with a state of "payloadVerified" and unzips the payload file. If successful, updates the deposit"s state to "unserialized".
+Retrieves deposits with a state of "payloadVerified" and unzips the payload file. If successful, updates the deposit"s state to "unserialized". This microservice also validates the resulting Bag.
 
 ## Virus check microservice
 
