@@ -1,6 +1,6 @@
 # Technical Overview of the PKP Private LOCKSS Network (PLN)
 
-The PKP Private LOCKSS Network (PLN) has four components: OJS journals that are participating in the network, a staging server that harvests content from the journals and prepares it for preservation, LOCKSS-O-Matic, and the Private LOCKSS Network itself. The movement of journal content into the PLN is illustrated below.
+The PKP Private LOCKSS Network (PLN) has four technical components: OJS journals that are participating in the network, a staging server that harvests content from the journals and prepares it for preservation, LOCKSS-O-Matic, and the Private LOCKSS Network itself. The movement of journal content into the PLN is illustrated below.
 
 ![PKP PLN Overview](https://dl.dropboxusercontent.com/u/1015702/linked_to/PKPPLNOverview.png)
 
