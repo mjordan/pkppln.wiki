@@ -50,7 +50,9 @@ Atom document used to create the deposit:
     <lom:content size="102400" checksumType="sha1" checksumValue="bd4a9b642562547754086de2dab26b7d">http://jfs.example.org/download/1225c695-cfb8-4ebb-aaaa-80da344efa6a.zip</lom:content>
 </entry>
 ```
-Response: HTTP/1.0 200 OK
+Response: HTTP/1.0 201 Created
+
+The SWORD server returns the following Deposit Receipt:
 
 ```xml
 <entry xmlns="http://www.w3.org/2005/Atom" xmlns:sword="http://purl.org/net/sword/">
