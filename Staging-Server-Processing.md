@@ -4,7 +4,7 @@ OJS journals participating in the PKP PLN register new content (typically on the
 
 ## Harvesting microservice
 
-Retrieves deposits with a state of "depositedByJournal" and downloads the payload file, which is a zipped [Bag](http://en.wikipedia.org/wiki/BagIt). If successful, updates the deposit"s state to "harvested".
+Retrieves deposits with a state of "depositedByJournal" and downloads the payload file, which is a zipped [Bag](http://en.wikipedia.org/wiki/BagIt). If successful, updates the deposit's state to "harvested".
 
 ## Verify payload microservice
 
