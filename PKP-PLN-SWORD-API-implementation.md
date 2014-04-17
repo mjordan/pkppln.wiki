@@ -74,6 +74,7 @@ The request for the SWORD Statement uses the journal UUID and the deposit UUID a
 The possible state term values are:
 ```
 failed: The deposit to the PKP PLN staging server (or LOCKSS-O-Matic) has failed.
+in_progress: The deposit to the staging server has succeeded but the deposit has not yet been registered with the PLN.
 disagreement: The PKP LOCKSS network is not in agreement on content checksums.
 agreement: The PKP LOCKSS network agrees internally on content checksums.
 ```
