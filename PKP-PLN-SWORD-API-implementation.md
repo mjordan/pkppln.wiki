@@ -111,7 +111,7 @@ Atom document used to update the metadata:
     <title>Journal of Foo Studies</title>
     <id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
     <updated>2013-12-02T15:25:46Z</updated>
-    <lom:content size="102400" checksumType="sha1" checksumValue="d47a9b642562547754086de2dab26c6e">http://jfs.example.org/download/file1.zip</lom:content>
+    <lom:content size="102400" checksumType="sha1" checksumValue="d47a9b642562547754086de2dab26c6e">http://jfs.example.org/download/1225c695-cfb8-4ebb-aaaa-80da344efa6a.zip</lom:content>
 </entry>
 ```
 Response: HTTP/1.0 200 OK
