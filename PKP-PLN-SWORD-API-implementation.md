@@ -90,7 +90,7 @@ Response: HTTP/1.0 200 OK
     <atom:category scheme="http://purl.org/net/sword/terms/state" term="agreement" label="State">The PKP LOCKSS network agrees internally on content checksums</atom:category>
     <atom:entry>
         <atom:category scheme="http://purl.org/net/sword/terms/" term="http://purl.org/net/sword/terms/originalDeposit" label="Orignal Deposit"/>
-        <atom:content type="application/zip" src="http://jfs.example.org/download/file1.zip"/>
+        <atom:content type="application/zip" src="http://jfs.example.org/download/1225c695-cfb8-4ebb-aaaa-80da344efa6a.zip"/>
     </atom:entry>
 </atom:feed>
 ```
