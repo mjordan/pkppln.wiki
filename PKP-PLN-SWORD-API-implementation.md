@@ -77,7 +77,7 @@ failed: The deposit to the PKP PLN staging server (or LOCKSS-O-Matic) has failed
 disagreement: The PKP LOCKSS network is not in agreement on content checksums.
 agreement: The PKP LOCKSS network agrees internally on content checksums.
 ```
-These state values are converted into messages displayed to the OJS journal manager.
+These state values are converted into messages displayed to the OJS journal manager. To retrieve the state values from the staging server, the PKP PLN plugin issues the following request to the staging server:
 ```
 curl -v http://stagingserver.example.com/api/sword/2.0/cont-iri/a120bcd6-3204-4c65-b454-6effd76a2bed/1225c695-cfb8-4ebb-aaaa-80da344efa6a/state
 ```
