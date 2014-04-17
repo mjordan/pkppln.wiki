@@ -96,11 +96,10 @@ Response: HTTP/1.0 200 OK
 
 # The OJS plugin updates the deposit
 
-The OJS plugin can issue an 'update' to a deposit if the journal issue is modified after it is originally deposited. In this case, the Atom is the same as that used to create the deposit. Like the request for the SWORD Statement, updates to the deposit use the journal UUID and the deposit UUID as URL parameters.
+The OJS plugin can issue an 'update' to a deposit if the journal issue is modified after it is originally deposited. In this case, the Atom document is the same as that used to create the deposit. Like the request for the SWORD Statement, updates to the deposit use the journal UUID and the deposit UUID as URL parameters.
 ```
 curl -v -H "Content-Type: application/xml" -X PUT --data-binary @atom_modify.xml http://stagingserver.example.com/api/sword/2.0/cont-iri/a120bcd6-3204-4c65-b454-6effd76a2bed/1225c695-cfb8-4ebb-aaaa-80da344efa6a/edit
 ```
-
 Atom document used to update the metadata:
 
 ```xml
