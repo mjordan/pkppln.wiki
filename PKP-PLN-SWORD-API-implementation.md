@@ -63,7 +63,7 @@ Response: HTTP/1.0 200 OK
     <link rel="http://purl.org/net/sword/terms/statement" type="application/atom+xml;type=feed" href="http://stagingserver.example.com/api/sword/2.0/cont-iri/a120bcd6-3204-4c65-b454-6effd76a2bed/1225c695-cfb8-4ebb-aaaa-80da344efa6a/state" />
 </entry>
 ```
-At this point, the staging server fetches the file(s) identified in the deposit, and [applies several processes](https://github.com/mjordan/pkppln/wiki/Staging-Server-processing) to the issue content to prepare it for harvesting into the Private LOCKSS Network. On successful completion of these processes, it issues a SWORD deposit against LOCKSS-O-Matic.
+Soon after the deposit is created, the staging server harvests the Zip file identified in the deposit, and [applies several processes](https://github.com/mjordan/pkppln/wiki/Staging-Server-processing) to the issue content to prepare it for harvesting into the Private LOCKSS Network. On successful completion of these processes, it issues a SWORD deposit against LOCKSS-O-Matic.
 
 # The OJS plugin retrieves the SWORD Statement
 
