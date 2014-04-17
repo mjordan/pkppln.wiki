@@ -115,3 +115,5 @@ Atom document used to update the metadata:
 </entry>
 ```
 Response: HTTP/1.0 200 OK
+
+If the staging server receives an update request from a journal, it applies the same processes to the harvested payload file as it would for a new deposit.
