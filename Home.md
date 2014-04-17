@@ -6,7 +6,7 @@ From a technical perspective, the PKP Private LOCKSS Network (PLN) has four comp
 
 Note that there are two separate SWORD transactions (the first is between a client in OJS and a server on the staging server, and the second between a client on the staging server and a server in LOCKSS-O-Matic), and two separate harvesting operations (first, the staging server harvests deposits from OJS, and then the Private LOCKSS Network harvests the same deposits from the staging server).
 
-Detailed information is available on [how OJS communicates](https://github.com/mjordan/pkppln/wiki/PKP-PLN-SWORD-API-implementation) with the staging server, and on the [processes that prepare content](https://github.com/mjordan/pkppln/wiki/Staging-Server-processing) for long-term preservation in the LOCKSS network. [LOCKSS-O-Matic](https://github.com/mjordan/lockss-o-matic) is independent of the PKP PLN but plays a central role in its operation.
+Detailed information is available on [how OJS communicates](https://github.com/mjordan/pkppln/wiki/PKP-PLN-SWORD-API-implementation) with the staging server, and on the [processes that prepare content](https://github.com/mjordan/pkppln/wiki/Staging-Server-processing) for long-term preservation in the LOCKSS network. [LOCKSS-O-Matic](https://github.com/mjordan/lockss-o-matic) is independent of the PKP PLN but plays a central role in its operation by automating the addition of the OJS content into the LOCKSS network.
 
 ## How does OJS put content into the PLN?
 
