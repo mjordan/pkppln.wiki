@@ -1,6 +1,6 @@
 # Overview
 
-OJS journals participating in the PKP PLN register new content (typically on the publication of a new issue) by initiating a [SWORD](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html) deposit request against the PLN"s staging server. After the new content is registered with the staging server, a series of processes is applied to the content to prepare it for preservation in the LOCKSS network. Each discrete process, or set of related processes, is carried out by a microservice, in the form of a Python script, as follows.
+OJS journals participating in the PKP PLN register new content (typically on the publication of a new issue) by initiating a [SWORD](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html) deposit request against the PLN's staging server. After the new content is registered with the staging server, a series of processes is applied to the content to prepare it for preservation in the LOCKSS network. Each discrete process, or set of related processes, is carried out by a microservice, in the form of a Python script, as follows.
 
 ## Harvesting microservice
 
@@ -54,6 +54,18 @@ This job is a request for the SWORD Statement for the content deposited into LOC
 
 # Implementation of the microservices
 
-Controller runs on a cron job, specifying which microservice to invoke. Each microservice is configured to use as its input the output of the previous task. Each microservice will only run if the previous microservice reports that it has finished and that it produced no errors.
+Controller runs on a cron job, specifying which microservice to invoke using a configuration such as this:
+
+```
+0 0 * * * /usr/bin/python /path/to/microservices/controller.py harvest_deposits
+0 6 * * * /usr/bin/python /path/to/microservices/controller.py verify_payload
+0 8 * * * /usr/bin/python /path/to/microservices/controller.py unzip_deposit_bags
+0 10 * * * /usr/bin/python /path/to/microservices/controller.py check_deposit_for_viruses
+0 12 * * * /usr/bin/python /path/to/microservices/controller.py reserialize_deposit_bags
+0 17* * * /usr/bin/python /path/to/microservices/controller.py stage_deposit_bags
+0 20 * * * /usr/bin/python /path/to/microservices/controller.py deposit_to_pln
+```
+
+Each microservice is configured to use as its input the output of the previous task, and will only run if the previous microservice reports a status of 'success' for all deposits in its input queue.
 
 Results of the microservice, and any errors that occurred, are logged in a database. If the database fails to update, the database error is logged to a file and emailed to SFU Library staff.
