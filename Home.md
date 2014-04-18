@@ -10,7 +10,7 @@ Detailed information is available on [how OJS communicates](https://github.com/m
 
 ## How OJS puts content into the PLN
 
-Starting with version 2.4.5 (scheduled for release in July 2014), OJS will include a plugin that automatically packages up individual journal issues for preservation in the PLN and initiates a request to have them included. Shortly after the request, the issue content is added to the Private LOCKSS Network for preservation. All of the processes involved are automated.
+Starting with version 2.4.5 (scheduled for release in July 2014), OJS will include a plugin that automatically packages up individual journal issues for inclusion in the PLN and initiates a request to have them included. Shortly after the request, the issue content is added to the Private LOCKSS Network for preservation. All of the processes involved are automated.
 
 ## The preserved content
 
