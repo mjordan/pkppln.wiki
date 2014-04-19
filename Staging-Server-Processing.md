@@ -10,9 +10,9 @@ Retrieves deposits with a state of "depositedByJournal" and downloads the payloa
 
 Retrieves deposits with a state of "harvested" and verifies that the size and SHA-1 checksum value declared in the SWORD deposit match those of the downloaded file. If successful, updates the deposit's state to "payloadVerified".
 
-## Unserialize microservice
+## Bag validation microservice
 
-Retrieves deposits with a state of "payloadVerified" and unzips the payload file. If successful, updates the deposit"s state to "unserialized". This microservice also validates the resulting Bag.
+Retrieves deposits with a state of "payloadVerified", unzips the payload file, and validates the unzipped Bag. If the Bag validates, updates the deposit's state to "bagValidated".
 
 ## Virus check microservice
 
