@@ -54,7 +54,7 @@ This job is a request for the SWORD Statement for the content deposited into LOC
 
 # Implementation of the microservices
 
-Controller runs on a cron job, specifying which microservice to invoke using a configuration such as this:
+The microservices are not run directly but are executed via a controller script, which runs on a cron job specifying which microservice to invoke using a configuration such as this:
 
 ```
 0 0 * * * /usr/bin/python /path/to/microservices/controller.py harvest_deposits
