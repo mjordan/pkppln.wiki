@@ -75,6 +75,6 @@ The three microservices that change or generate files (the harvesting, Bag valid
 /var/pkppl/reserialized
 ```
 
-Each microservice is configured to use as its input the output of the previous task, and will only run if the previous microservice reports a status of 'success' for all deposits in its processing queue. A fourth directory, ```/var/pkpstaging```, is where the serialized Bag containing the content is stored until it is harvested by the LOCKSS boxes in the PKP PLN.
+Each microservice is configured to use as its input the output of the previous task, and will only run if the previous microservice reports a status of 'success' for all deposits in its processing queue. A fourth directory, ```/var/www/pkppln```, is where the serialized Bag containing the content is stored until it is harvested by the LOCKSS boxes in the PKP PLN.
 
 Results of the microservice, and any errors that occurred, are logged in the database. If the database fails to update, the database error is logged to a file and emailed to the PKP PLN administators.
