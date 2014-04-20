@@ -70,9 +70,9 @@ The microservices are not run directly but are executed via a controller script,
 The three microservices that change or generate files (the harvesting, Bag validation, and rebagging microservices) create directories for their output:
 
 ```
-/var/pkppl/havested
-/var/pkppl/bagValidated
-/var/pkppl/reserialized
+/var/pkppl/havested # Input directory for the verify payload and Bag validation microservices
+/var/pkppl/bagValidated # Input for the virus check, validate OJS content, and re-Bagging microservices
+/var/pkppl/reserialized # Input for the content staging microservice
 ```
 
 Each microservice is configured to use the content in one of these three directories as its input, and will only run if the previous microservice reports a status of 'success' for all deposits in its processing queue. A fourth directory, ```/var/www/pkppln```, is where the serialized Bag containing the content is stored until it is harvested by the LOCKSS boxes in the PKP PLN.
