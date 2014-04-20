@@ -30,7 +30,7 @@ As part of the process of creating a new Bag, adds the following tags to bag-inf
 
 ```
 Bagging-Date
-External-Description [value of the journal title and issue number]
+External-Description [value of the journal title, ISSN, and issue number]
 External-Identifier [value of the deposit URL]
 PKP-PLN-Journal-UUID
 PKP-PLN-Deposit-UUID
