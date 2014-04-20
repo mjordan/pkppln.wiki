@@ -67,6 +67,6 @@ The microservices are not run directly but are executed via a controller script,
 0 20 * * * /usr/bin/python /path/to/microservices/controller.py deposit_to_pln
 ```
 
-Each microservice is configured to use as its input the output of the previous task, and will only run if the previous microservice reports a status of 'success' for all deposits in its input queue.
+The three microservices that change or generate files (the harvesting, Bag validation, and rebagging microservices) create directories for their output. Each microservice is configured to use as its input the output of the previous task, and will only run if the previous microservice reports a status of 'success' for all deposits in its processing queue.
 
-Results of the microservice, and any errors that occurred, are logged in a database. If the database fails to update, the database error is logged to a file and emailed to SFU Library staff.
+Results of the microservice, and any errors that occurred, are logged in the database. If the database fails to update, the database error is logged to a file and emailed to the PKP PLN administators.
