@@ -50,7 +50,7 @@ Retrieves deposits with a state of "staged" and issues a SWORD deposit against L
 
 The processes described above are scheduled so that a deposit created by an OJS instance should have its status set to "depositedToPln" within a day. One final periodic job runs to determine when the PLN has replicated the content across all of its nodes and they have reached "agreement" (which in LOCKSS means that all copies of the content are completely identical).
 
-This job is a request for the SWORD Statement for the content deposited into LOCKSS-O-Matic. When the SWORD Statement indicates that all of the nodes in the network are in agreement, the PKP PLN SWORD client issues an update request to LOCKSS-O-Matic to indicate that the content should not be reharvested by the PLN. The content is then deleted from the staging server.
+The query to determine if all nodes in the PLN are in "agreement" is not performed against the PLN directly, it is performed against LOCKSS-O-Matic. This job is a request for the SWORD Statement for the content deposited into LOCKSS-O-Matic. When the SWORD Statement indicates that all of the nodes in the network are in agreement, the PKP PLN SWORD client issues an update request to LOCKSS-O-Matic to indicate that the content should not be reharvested by the PLN. The content is then deleted from the staging server.
 
 # Implementation of the microservices
 
