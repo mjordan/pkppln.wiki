@@ -16,11 +16,11 @@ Retrieves deposits with a state of "payloadVerified", unzips the payload file, a
 
 ## Virus check microservice
 
-Retrieves deposits with a state of "unserialized". Extracts all files from OJS export XML (they are encoded within the XML using base64), writes them to a temporary directory, and checks them for viruses. The results of the check are written to a log file (one line per checked file) named "virus_report.txt". The version of [ClamAV](www.clamav.net) that is used and the date of the check is recorded in the file as well. If successful, updates the deposit"s state to "virusChecked".
+Retrieves deposits with a state of "unserialized". Extracts all files from OJS export XML (they are encoded within the XML using base64), writes them to a temporary directory, and checks them for viruses. The results of the check are written to a log file (one line per checked file) named "virus_report.txt". The version of [ClamAV](www.clamav.net) that is used and the date of the check is recorded in the file as well. If successful, updates the deposit's state to "virusChecked".
 
 ## OJS content validation microservice
 
-Retrieves deposits with a state of "virusChecked" and validates the [OJS Export XML](http://pkp.sfu.ca/wiki/index.php/Importing_and_Exporting_Data#Articles_and_Issues_XML_Plugin) using xmllint. If successful, updates the deposit"s state to "contentVerified".
+Retrieves deposits with a state of "virusChecked" and validates the [OJS Export XML](http://pkp.sfu.ca/wiki/index.php/Importing_and_Exporting_Data#Articles_and_Issues_XML_Plugin) using xmllint. If successful, updates the deposit's state to "contentVerified".
 
 ## Re-Bagging microservice
 
