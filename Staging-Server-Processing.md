@@ -59,8 +59,9 @@ Controller runs on a cron job, specifying which microservice to invoke using a c
 ```
 0 0 * * * /usr/bin/python /path/to/microservices/controller.py harvest_deposits
 0 6 * * * /usr/bin/python /path/to/microservices/controller.py verify_payload
-0 8 * * * /usr/bin/python /path/to/microservices/controller.py unzip_deposit_bags
-0 10 * * * /usr/bin/python /path/to/microservices/controller.py check_deposit_for_viruses
+0 7 * * * /usr/bin/python /path/to/microservices/controller.py validate_deposit_bags
+0 9 * * * /usr/bin/python /path/to/microservices/controller.py check_deposit_for_viruses
+0 10 * * * /usr/bin/python /path/to/microservices/controller.py verify_deposit_structure
 0 12 * * * /usr/bin/python /path/to/microservices/controller.py reserialize_deposit_bags
 0 17 * * * /usr/bin/python /path/to/microservices/controller.py stage_deposit_bags
 0 20 * * * /usr/bin/python /path/to/microservices/controller.py deposit_to_pln
