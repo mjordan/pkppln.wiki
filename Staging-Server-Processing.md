@@ -24,7 +24,7 @@ Retrieves deposits with a state of "virusChecked" and validates the [OJS Export 
 
 ## Re-Bagging microservice
 
-Retrieves deposits with a state of "contentVerified", creates a new Bag from the unzipped payload files and virus check log, and sets status to "reserialized".
+Retrieves deposits with a state of "contentVerified". Copies the unzipped payload files files in the original Bag's data directory to a new location and verifies the MD5 checksums for those files using the values in the original Bag's manifest. Creates a new Bag from the unzipped payload files and virus check log, and sets status to "reserialized".
 
 As part of the process of creating a new Bag, adds the following tags to bag-info.txt:
 
