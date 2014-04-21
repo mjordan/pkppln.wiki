@@ -78,6 +78,6 @@ The three microservices that change or generate files (the harvesting, Bag valid
 /var/pkppl/reserialized
 ```
 
-Each microservice is configured to use the content in one of these three directories as its input, and will only run if the previous microservice reports a status of 'success' for all deposits in its processing queue. A fourth directory, ```/var/www/pkppln```, is where the serialized Bag containing the content is stored until it is harvested by the LOCKSS boxes in the PKP PLN.
+Each microservice is configured to use the content in one of these three directories as its input, and will only run if the previous microservice reports a status of "success" for all deposits in its processing queue. A fourth directory, ```/var/www/pkppln```, is where the serialized Bag containing the content is stored until it is harvested by the LOCKSS boxes in the PKP PLN. Within all four of these directories, each deposit is identified by its UUID. 
 
-Results of the microservice, and any errors that occurred, are logged in the database. If the database fails to update, the database error is logged to a file and emailed to the PKP PLN administators.
+Results of the microservice, and any errors that occurred, are logged in the database (which also uses deposits' UUIDs to identify them). If the database fails to update, the database error is logged to a file and emailed to the PKP PLN administators.
