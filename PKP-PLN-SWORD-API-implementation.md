@@ -1,4 +1,4 @@
-Starting with version 2.4.5, scheduled for release in July 2014, [Open Journal Systems](http://pkp.sfu.ca/ojs/) (OJS) will enable the automated preservation of journal content in the PKP Private LOCKSS Network (PLN).
+Starting with version 2.4.5, scheduled for release in Summer 2014, [Open Journal Systems](http://pkp.sfu.ca/ojs/) (OJS) will enable the automated preservation of journal content in the PKP Private LOCKSS Network (PLN).
 
 As illustrated in the [overview of the PKP PLN](https://github.com/mjordan/pkppln/wiki), OJS creates [SWORD](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html) Deposits on issue publication against a SWORD server on the PKP PLN staging server. The staging server applies several processes to the journal issue, such as checking its files for viruses and validating the OJS Export XML, before issuing a separate SWORD Deposit for the deposit against LOCKSS-O-Matic's SWORD server. LOCKSS-O-Matic then instructs the LOCKSS boxes in the PLN to harvest the issue content from the Staging Server. This document describes the SWORD implementation that allows the OJS PKP PLN Plugin to talk to the PLN's staging server. The more general (i.e., not specific to the PKP PLN) SWORD implementation that LOCKSS-O-Matic uses is available [elsewhere](https://github.com/mjordan/lockss-o-matic/wiki/SWORD-API-Implementation).
 
@@ -23,7 +23,7 @@ Response: HTTP/1.0 200 OK
     <sword:maxUploadSize>1000</sword:maxUploadSize>
     <pkp:uploadChecksumType>SHA-1</pkp:uploadChecksumType>
     <pkp:terms_of_use>
-        <pkp:jm_has_authority updated="2014-07-22 14:52:30">I acknowledge, as Journal Manager, that I have the legal authority to...</pkp:jm_has_authority>
+        <pkp:jm_has_authority updated="2014-07-22 14:52:30">I acknowledge, as Journal Manager, that I have the legal authority to deposit this journal's content into the PKP PLN.</pkp:jm_has_authority>
         <pkp:article_licenses updated="2014-07-22 14:52:30">I also acknowledge that licensing information pertaining to articles in this journal is accurate and up to date at the time of publication</pkp:article_licenses>
     </pkp:terms_of_use>
     <workspace>
@@ -36,7 +36,7 @@ Response: HTTP/1.0 200 OK
 </service>
 ```
 
-The Service Document contains a number of custom XML elements (in this example, using the 'pkp' namespace), including some terms of use. These terms are shown to the Journal Manager in the OJS PKP PLN Plugin user interface. To have her journal included in the PLN, the Journal Manager checks a box next to each term, and the terms are exported with the issue content and preserved with the issue content. The terms of use are retrieved in the Service Document so that they can be modified centrally by the PKP PLN administrators when necessary, rather than being packaged with new versions of OJS.
+The Service Document contains a number of custom XML elements (in this example, using the 'pkp' namespace), including some terms of use. These terms are displayed to the Journal Manager in the OJS PKP PLN Plugin user interface. To have her journal included in the PLN, the Journal Manager checks a box next to each term. The terms are exported with the issue content and preserved with the issue content. The terms of use are retrieved in the Service Document so that they can be modified centrally by the PKP PLN administrators when necessary.
 
 # The OJS plugin's SWORD client then creates a deposit against the staging server
 
