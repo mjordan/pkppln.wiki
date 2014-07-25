@@ -2,7 +2,7 @@ Starting with version 2.4.5, scheduled for release in July 2014, [Open Journal S
 
 As illustrated in the [overview of the PKP PLN](https://github.com/mjordan/pkppln/wiki), OJS creates [SWORD](http://swordapp.github.io/SWORDv2-Profile/SWORDProfile.html) Deposits on issue publication against a SWORD server on the PKP PLN staging server. The staging server applies several processes to the journal issue, such as checking its files for viruses and validating the OJS Export XML, before issuing a separate SWORD Deposit for the deposit against LOCKSS-O-Matic's SWORD server. LOCKSS-O-Matic then instructs the LOCKSS boxes in the PLN to harvest the issue content from the Staging Server. This document describes the SWORD implementation that allows the OJS PKP PLN Plugin to talk to the PLN's staging server. The more general (i.e., not specific to the PKP PLN) SWORD implementation that LOCKSS-O-Matic uses is available [elsewhere](https://github.com/mjordan/lockss-o-matic/wiki/SWORD-API-Implementation).
 
-The examples below illustrate the transactions between the SWORD client and server using curl to clearly document HTTP headers and responses. The OJS plugin uses a standard SWORD version 2 PHP library to implement the protocol. The OJS instance is at jfs.example.org and the staging server is at stagingserver.example.com.
+The examples below illustrate the transactions between the SWORD client and server using curl to document HTTP headers and responses. The OJS instance is at jfs.example.org and the staging server is at stagingserver.example.com.
 
 The PKP PLN SWORD workflow is much like that of any application that uses the protocol: the client asks the server for a Service Document, the client creates a deposit, the server returns a deposit receipt and does something with the deposited content, and the client periodically requests a SWORD Statement from the server.
 
@@ -22,6 +22,10 @@ Response: HTTP/1.0 200 OK
     <sword:version>2.0</sword:version>
     <sword:maxUploadSize>1000</sword:maxUploadSize>
     <pkp:uploadChecksumType>SHA-1</pkp:uploadChecksumType>
+    <pkp:terms_of_use>
+        <pkp:jm_has_authority updated="2014-07-22 14:52:30">I acknowledge, as Journal Manager, that I have the legal authority to...</pkp:jm_has_authority>
+        <pkp:article_licenses updated="2014-07-22 14:52:30">I also acknowledge that licensing information pertaining to articles in this journal is accurate and up to date at the time of publication</pkp:article_licenses>
+    </pkp:terms_of_use>
     <workspace>
         <atom:title>PKP PLN deposit for a120bcd6-3204-4c65-b454-6effd76a2bed</atom:title>     
         <collection href="http://stagingserver.example.com/api/sword/2.0/col-iri/a120bcd6-3204-4c65-b454-6effd76a2bed">
@@ -30,8 +34,10 @@ Response: HTTP/1.0 200 OK
         </collection>
     </workspace>
 </service>
-
 ```
+
+The Service Document contains a number of custom XML elements (in this example, using the 'pkp' namespace), including some terms of use. These terms are shown to the Journal Manager in the OJS PKP PLN Plugin user interface. To have her journal included in the PLN, the Journal Manager checks a box next to each term, and the terms are exported with the issue content and preserved with the issue content. The terms of use are retrieved in the Service Document so that they can be modified centrally by the PKP PLN administrators when necessary, rather than being packaged with new versions of OJS.
+
 # The OJS plugin's SWORD client then creates a deposit against the staging server
 
 A deposit is created whenever a journal publishes an issue. The SWORD implementation used here is very simple: a 'deposit' is just a list of the .zip files (usually one) that contains the exported OJS issue. The file is listed in the Atom document in a ```<lom:content>``` element, with the file's size (in bytes) and its SHA-1 checksum as attributes. The OJS plugin provides a UUID for the deposit in the Atom ```<id>``` element.
