@@ -40,7 +40,7 @@ The Service Document contains a number of custom XML elements (in this example, 
 
 # The OJS plugin's SWORD client then creates a deposit against the staging server
 
-A deposit is created whenever a journal publishes an issue. The SWORD implementation used here is very simple: a 'deposit' is just a list of the .zip files (usually one) that contains the exported OJS issue. The file is listed in the Atom document in a ```<lom:content>``` element, with the file's size (in bytes) and its SHA-1 checksum as attributes. The OJS plugin provides a UUID for the deposit in the Atom ```<id>``` element.
+A deposit is created whenever a journal publishes an issue. The SWORD implementation used here is very simple: a 'deposit' is just a list of the .zip files (usually one) that contains the exported OJS issue. The file is listed in the Atom document in a ```<pkp:content>``` element, with the file's size (in bytes) and its SHA-1 checksum as attributes. The issue's volume and issue number, and its publication date, are also included as attributes. The OJS plugin provides a UUID for the deposit in the Atom ```<id>``` element.
 
 ```
 curl -v --data-binary @atom_create.xml --request POST http://stagingserver.example.com/api/sword/2.0/col-iri/a120bcd6-3204-4c65-b454-6effd76a2bed
