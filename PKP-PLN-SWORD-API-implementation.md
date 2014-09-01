@@ -22,6 +22,7 @@ Response: HTTP/1.0 200 OK
     <sword:version>2.0</sword:version>
     <sword:maxUploadSize>1000</sword:maxUploadSize>
     <pkp:uploadChecksumType>SHA-1</pkp:uploadChecksumType>
+    <pkp:pln_accepting>Yes</pkp:pln_accepting>
     <pkp:terms_of_use>
         <pkp:jm_has_authority updated="2014-07-22 14:52:30">I acknowledge, as Journal Manager, that I have the legal authority to deposit this journal's content into the PKP PLN.</pkp:jm_has_authority>
         <pkp:article_licenses updated="2014-07-22 14:52:30">I also acknowledge that licensing information pertaining to articles in this journal is accurate and up to date at the time of publication</pkp:article_licenses>
@@ -37,6 +38,8 @@ Response: HTTP/1.0 200 OK
 ```
 
 The Service Document contains a number of custom XML elements (in this example, using the 'pkp' namespace), including some terms of use. These terms are displayed to the Journal Manager in the OJS PKP PLN Plugin user interface. To have her journal included in the PLN, the Journal Manager checks a box next to each term. The terms are exported with the issue content and preserved with the issue content. The terms of use are retrieved in the Service Document so that they can be modified centrally by the PKP PLN administrators when necessary.
+
+The 'pln_accepting' element allows the OJS client to react appropriately if the staging server is not accepting deposits temporarily (for example, if one or more of its components are undergoing maintenance), or if a specific journal is disallowed from creating deposits temporarily (for example, if there is a problem with the journal's content).
 
 # The OJS plugin's SWORD client then creates a deposit against the staging server
 
