@@ -20,4 +20,8 @@ The virus checking process on the staging server adds a report documenting the r
 
 ## How the preserved content will be used in the future
 
-When the original journal is deemed no longer available for public access, its preserved content will be reloaded into one or more OJS journal instances. With some very specific exceptions, the journal content will be made available to end users under the same license terms (for the vast majority of journals, under an Open Access license) that existed while the journal was still in production.
+When the original journal is deemed no longer available for public access, its preserved content will be reloaded into one or more OJS journal instances:
+
+![Accessing Content Preserved in the PKP PLN](https://dl.dropboxusercontent.com/u/1015702/linked_to/AccessingContentInThePKPPLN.png)
+
+With some very specific exceptions, the journal content will be made available to end users under the same license terms (for the vast majority of journals, under an Open Access license) that existed while the journal was still in production.
