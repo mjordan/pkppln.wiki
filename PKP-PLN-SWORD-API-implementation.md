@@ -24,8 +24,12 @@ Response: HTTP/1.0 200 OK
     <pkp:uploadChecksumType>SHA-1</pkp:uploadChecksumType>
     <pkp:pln_accepting>Yes</pkp:pln_accepting>
     <pkp:terms_of_use>
-        <pkp:jm_has_authority updated="2014-07-22 14:52:30">I acknowledge, as Journal Manager, that I have the legal authority to deposit this journal's content into the PKP PLN.</pkp:jm_has_authority>
-        <pkp:article_licenses updated="2014-07-22 14:52:30">I also acknowledge that licensing information pertaining to articles in this journal is accurate and up to date at the time of publication</pkp:article_licenses>
+        <pkp:jm_has_authority updated="2014-08-27 10:34:00">I have the legal and contractual authority to include this journal&#039;s content in a secure preservation network and, if and when necessary, to make the content available in the PKP PLN</pkp:jm_has_authority>
+        <pkp:article_licenses updated="2014-08-27 10:34:00">I confirm that licensing information pertaining to articles in this journal is accurate at the time of publication.</pkp:article_licenses>
+        <pkp:can_use_info updated="2014-08-27 10:34:00">I agree to allow the PKP-PLN to include this journal&#039;s title and ISSN, and the email address of the Primary Contact, with the preserved journal content.</pkp:can_use_info>
+        <pkp:no_violations updated="2014-08-27 10:34:00">I agree not to violate any laws and regulations that may be applicable to this network and the content.</pkp:no_violations>
+        <pkp:not_to_preserve updated="2014-08-27 10:34:00">I agree that the PKP-PLN reserves the right, for whatever reason, not to preserve or make content available.</pkp:not_to_preserve>
+        <pkp:sole_risk updated="2014-07-22 14:52:30">I agree that the use of the PKP PLN is at my sole risk and that I will not hold the PKP PLN responsible.</pkp:sole_risk>
     </pkp:terms_of_use>
     <workspace>
         <atom:title>PKP PLN deposit for a120bcd6-3204-4c65-b454-6effd76a2bed</atom:title>     
