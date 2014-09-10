@@ -41,7 +41,7 @@ Response: HTTP/1.0 200 OK
 </service>
 ```
 
-The Service Document contains a number of custom XML elements (in this example, using the 'pkp' namespace), including some terms of use. These terms are displayed to the Journal Manager in the OJS PKP PLN Plugin user interface. To have her journal included in the PLN, the Journal Manager checks a box next to each term. The terms are exported with the issue content and preserved with the issue content. The terms of use are retrieved in the Service Document so that they can be modified centrally by the PKP PLN administrators when necessary.
+The Service Document contains a number of custom XML elements (in this example, using the 'pkp' namespace), including some terms of use. These terms are displayed to the Journal Manager in the OJS PKP PLN Plugin user interface. To have her journal included in the PLN, the Journal Manager checks a box next to each term. The terms of use are retrieved in the Service Document so that they can be modified centrally by the PKP PLN administrators if necessary. The terms are exported with the issue content and preserved in the same Bag as the content.
 
 The 'pln_accepting' element allows the OJS client to react appropriately if the staging server is not accepting deposits temporarily (for example, if one or more of its components are undergoing maintenance), or if a specific journal is disallowed from creating deposits temporarily (for example, if there is a problem with the journal's content).
 
