@@ -20,7 +20,7 @@ Retrieves deposits with a state of "unserialized". Extracts all files from OJS e
 
 ## OJS content validation microservice
 
-Retrieves deposits with a state of "virusChecked" and validates the [OJS Export XML](http://pkp.sfu.ca/wiki/index.php/Importing_and_Exporting_Data#Articles_and_Issues_XML_Plugin) using xmllint. If successful, updates the deposit's state to "contentVerified".
+Retrieves deposits with a state of "virusChecked" and validates the [OJS Export XML](http://pkp.sfu.ca/wiki/index.php/Importing_and_Exporting_Data#Articles_and_Issues_XML_Plugin) using xmllint. Also generates an XML file containing the journal's UUID, title, ISSN, URL, contact email address, and the date the deposit was created; this file is added to the Bag created by the next microservice. If successful, updates the deposit's state to "contentVerified".
 
 ## Re-Bagging microservice
 
