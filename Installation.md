@@ -17,14 +17,20 @@ Edit the config file. Swear at vi.
 Create a database, and a database user. Set up permissions for the database user. Load the database structure and default set of terms:
 
 1. `mysql -e 'create database pkppln;'`
+1. `mysql -e "grant all on pkppln.* to pkppln@localhost identified by 'XXXXXXX"`
 1. `mysql pkppln < pkppln.sql`
 1. `mysql pkppln < terms.sql`
 1. `sudo mysql -e "grant all on pkppln.* to pkppln@localhost identified by 'XXXXXXXXXX'"`
 
-Make sure the server can write to the log file:
+Make sure the server can write to the log file, as defined in the config file:
 
 1. `sudo touch /var/log/pkppln_server.log`
 1. `sudo chmod a+w /var/log/pkppln_server.log`
+
+Make a place for the staging server to store and process deposits, as defined in the config file in the `processing_root` variable, and give the webserver permissions on it:
+
+1. `mkdir /var/pkppln`
+1. `chown apache /var/pkppln`
 
 Fire up the server:
 
