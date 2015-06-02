@@ -18,6 +18,7 @@ Create a database, and a database user. Set up permissions for the database user
 
 1. `mysql -e 'create database pkppln;'`
 1. `mysql pkppln < pkppln.sql`
+1. `mysql pkppln < terms.sql`
 1. `sudo mysql -e "grant all on pkppln.* to pkppln@localhost identified by 'XXXXXXXXXX'"`
 
 Make sure the server can write to the log file:
